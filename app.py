@@ -32,9 +32,13 @@ def build_reference_context(retrieval_results):
     reference_parts = []
     for rank, result in enumerate(retrieval_results, start=1):
         doc = result["document"]
+        # 문서 분류(카테고리) 조회, 없으면 기본값 사용
         category = doc.get("category", "(카테고리 없음)")
+        # 선수 이름 또는 구단명을 제목으로 사용, 둘 다 없으면 기본값
         title = doc.get("name") or doc.get("club") or "(제목 없음)"
+        # 득점 기록 필드 조회, 없으면 기본값 사용
         goals_record = (doc.get("goals_record") or "(제목 없음)")
+        # 카테고리별로 존재하는 값 중 우선순위에 따라 본문 내용 추출
         content = (doc.get("goals")
             or doc.get("titles")
             or doc.get("features")
