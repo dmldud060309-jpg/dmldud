@@ -30,7 +30,7 @@ def create_embedding(client, text):
     return embedding
 
 # return값에 해당하는 doc_index는
-# prepare_document_for_embedding에서 추출한 특정 지식(문서)의 특정 내용과
+# prepare_document_for_embedding에서 추출한 특정 지식의 특정 내용과
 # 그것을 EMBEDDING_MODEL로 임베딩한 벡터의 정보가 들어가 있다.
 def create_document_index(client, docs):
     doc_index = []

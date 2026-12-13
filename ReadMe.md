@@ -58,7 +58,7 @@ RAG에서 검색과 답변 생성의 대상이 되는 개별 문서는 premier_l
 응답 형식: 질문에 핵심 사실과 수치를 먼저 명확히 제시하고, 간결하게 정리하도록 구성했다.
 
 구현 중 핵심 수정 사항
-- 참고 문맥(build_reference_context) 키 매핑 수정: 기존에 id, goals_record, content 키를 참조하던 구조를 premier_league_data.py의 실제 JSON 스키마(category, name, club, goals, titles, features, history 등)에 맞게 수정해 키 불일치 오류를 없앴다.
+- 참고 문맥(build_reference_context) 키 매핑 수정: 기존에 id, goals_record, content 키를 참조하던 구조를 premier_league_data.json의 실제 JSON 스키마(category, name, club, goals, titles, features, history 등)에 맞게 수정해 키 불일치 오류를 없앴다.
 
 - 유사도 필터링 및 거절 응답 연계: 검색 결과의 유사도가 기준(MIN_SIMILARITY) 미만일 때 생성 모델을 호출하지 않고 REJECTION_MESSAGE를 반환하도록 흐름을 맞춰, 무관한 질문에 대한 불필요한 생성과 오답을 줄였다.
 
