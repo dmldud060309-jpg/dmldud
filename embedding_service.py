@@ -32,21 +32,29 @@ def create_embedding(client, text):
 # return값에 해당하는 doc_index는
 # prepare_document_for_embedding에서 추출한 특정 지식의 특정 내용과
 # 그것을 EMBEDDING_MODEL로 임베딩한 벡터의 정보가 들어가 있다.
+# 여러 개의 문서(docs)를 받아 각 문서의 임베딩 벡터를 생성하고 검색용 인덱스 리스트를 만드는 함수
 def create_document_index(client, docs):
+    # 완성된 딕셔너리들을 담을 리스트 초기화
     doc_index = []
     print("\n===  임베딩 생성 ===")
     for index, doc in enumerate(docs, start=1):
         doc_id = (doc.get("id") or doc.get("name")
                 or doc.get("club") or f"pl-{index:03d}")
+        # 'title'>'name'>'club' 순으로 찾고, 없으면 제목 없음 표시
         title =  (doc.get("title") or doc.get("name")
                  or doc.get("club") or "(제목 없음)")
+        # json문서에서 임베딩에 활용할 텍스트들을 조합해 하나의 문자열로 가공
         doc_text = prepare_document_for_embedding(doc)
+        # 현재 몇 번째 문서를 처리 중인지 진행 상황과 id, 제목을 출력
         print(f"{index}/{len(docs)} {doc_id} / {title}")
+        # Gemini 임베딩 api를 호출해 문서 텍스트doc_text를  변환
         doc_embedding = create_embedding(client, doc_text)
+        # document와 생성된 embedding를 한 쌍으로 묶어 리스트에 추가
         doc_index.append(
             {"document": doc, "embedding": doc_embedding}
         )
     print("\n=== 문서 임베딩 생성 완료 ===")
+    # 모든 문서의 임베딩이 담긴 인덱스 리스트 반환
     return doc_index
 
 # doc_index를 파일로 저장한다
